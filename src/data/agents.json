@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "GPT-5", "description": "Modelo general.", "icon": "🧠", "color": "#C8102E", "active": true, "model": "gpt-5", "category": "General" },
+  { "id": 2, "name": "Claude 4", "description": "Redacción y razonamiento.", "icon": "💬", "color": "#A10E24", "active": true, "model": "claude-4", "category": "Escritura" },
+  { "id": 3, "name": "Grok Code", "description": "Programación y debugging.", "icon": "⚙️", "color": "#8B5CF6", "active": true, "model": "grok-code", "category": "Código" }
+]
+
+

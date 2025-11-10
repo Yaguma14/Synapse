@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Admin CCB", "email": "admin@ccb.gov.co", "role": "admin", "agents": [1,2,3] },
+  { "id": 2, "name": "Juan Pérez", "email": "juan@example.com", "role": "user", "agents": [1] },
+  { "id": 3, "name": "María López", "email": "maria@example.com", "role": "user", "agents": [2,3] }
+]
+
+

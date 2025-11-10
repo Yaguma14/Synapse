@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = env("DATABASE_PROVIDER")
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  role      String   @default("user")
+  chats     Chat[]
+  createdAt DateTime @default(now())
+}
+
+model Agent {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  icon        String?
+  color       String?
+  apiUrl      String?
+  active      Boolean  @default(true)
+  chats       Chat[]
+}
+
+model Chat {
+  id        Int      @id @default(autoincrement())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  agent     Agent    @relation(fields: [agentId], references: [id])
+  agentId   Int
+  messages  Json
+  createdAt DateTime @default(now())
+}
+
+
+

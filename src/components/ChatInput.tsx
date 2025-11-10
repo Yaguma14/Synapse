@@ -1,0 +1,41 @@
+"use client";
+import { useState } from 'react';
+import { Input } from './ui/input';
+import { Button } from './ui/button';
+
+type Props = {
+  onSend: (text: string) => void;
+};
+
+export function ChatInput({ onSend }: Props) {
+  const [value, setValue] = useState('');
+
+  const handleSend = () => {
+    const text = value.trim();
+    if (!text) return;
+    onSend(text);
+    setValue('');
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
+  return (
+    <div className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white p-2">
+      <Input
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        onKeyDown={handleKeyDown}
+        placeholder="Escribe un mensaje..."
+      />
+      <Button onClick={handleSend}>Enviar</Button>
+    </div>
+  );
+}
+
+
+

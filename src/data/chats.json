@@ -1,0 +1,6 @@
+[
+  { "id": 1, "userId": 2, "agentId": 1, "lastMessage": "Hola, ¿puedes ayudarme?", "createdAt": "2025-11-05T12:00:00Z" },
+  { "id": 2, "userId": 3, "agentId": 2, "lastMessage": "Resume este documento.", "createdAt": "2025-11-05T14:00:00Z" }
+]
+
+
