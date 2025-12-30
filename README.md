@@ -1,286 +1,424 @@
-# 🏢 IACCB - Sistema Multi-Agente IA
-## Cámara de Comercio de Bogotá
+# 🏢 CCB Multi-Agent Chat System
 
-Sistema de chat multi-agente con inteligencia artificial para la Cámara de Comercio de Bogotá.
+Sistema de chat multi-agente para la **Cámara de Comercio de Bogotá (CCB)** con integración de IA.
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
-![React](https://img.shields.io/badge/React-18-blue?style=flat-square&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
-![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?style=flat-square&logo=prisma)
+---
 
-## 📋 Descripción
+## 🚀 CÓMO EJECUTAR
 
-Sistema completo de gestión de agentes de inteligencia artificial que permite a los usuarios de la CCB interactuar con múltiples agentes especializados, manteniendo conversaciones independientes con cada uno. Incluye un panel de administración completo para gestionar usuarios, agentes y monitorear conversaciones.
-
-## 🚀 Tecnologías
-
-### Frontend
-- **Next.js 14** - Framework React con App Router
-- **React 18** + **TypeScript** - UI moderna y type-safe
-- **TailwindCSS** + **shadcn/ui** - Diseño adaptado a la marca CCB
-- **Zustand** - Estado global con persistencia
-- **Framer Motion** - Animaciones fluidas
-- **Lucide Icons** - Iconografía moderna
-
-### Backend
-- **Node.js** + **Express** - API REST
-- **TypeScript** - Desarrollo type-safe
-- **Prisma ORM** - Gestión de base de datos
-- **JWT** - Autenticación segura
-- **bcryptjs** - Hash de contraseñas
-- **SQLite** (desarrollo) / **PostgreSQL** (producción)
-
-## 📦 Instalación
-
-### Prerrequisitos
-
-- Node.js 18+ 
-- npm o yarn
-- Git
-
-### 1. Clonar repositorio
-
-```bash
-git clone https://github.com/DYaguma/IACCB.git
-cd IACCB
-```
-
-### 2. Instalar dependencias
-
-**Frontend:**
-```bash
-npm install
-```
-
-**Backend:**
+### 1️⃣ Backend (Terminal 1)
 ```bash
 cd backend
-npm install
+npm run dev
+```
+**Verás:** `✅ API escuchando en http://localhost:5000`
+
+### 2️⃣ Frontend (Terminal 2)
+```bash
+npm run dev
+```
+**Verás:** `✓ Ready in 14.7s`
+
+### 3️⃣ Abrir Navegador
+```
+http://localhost:3000
 ```
 
-### 3. Configurar variables de entorno
+---
 
-**Frontend - Crear `.env.local` en la raíz:**
+## ✅ FUNCIONALIDADES IMPLEMENTADAS
+
+### Panel de Administrador
+- ✅ **Dashboard con métricas en tiempo real:**
+  - Total de usuarios registrados
+  - Total de agentes configurados
+  - Total de conversaciones
+  - Usuarios activos hoy
+  - Gráfico de actividad semanal
+  
+- ✅ **Gestión de Agentes:**
+  - Ver todos los agentes (activos e inactivos)
+  - Activar/desactivar agentes
+  - Los cambios se reflejan en tiempo real en la vista del usuario
+  - Búsqueda por nombre o descripción
+  
+- ✅ **Gestión de Usuarios:**
+  - Ver todos los usuarios registrados
+  - Ver total de chats por usuario
+  - Fecha de registro
+  - Búsqueda por email
+  
+- ✅ **Monitoreo de Chats:**
+  - Ver TODAS las conversaciones del sistema
+  - Información de usuario y agente
+  - Cantidad de mensajes por conversación
+  - Última actualización
+  - Búsqueda por título, agente o usuario
+
+### Panel de Usuario
+- ✅ **Chat multi-agente:**
+  - Seleccionar entre agentes activos
+  - Múltiples conversaciones por agente
+  - Historial de conversaciones
+  - Eliminar conversaciones
+  
+- ✅ **Integración con IA:**
+  - SQL Agent (Cloud Run) integrado
+  - Respuestas en tiempo real
+  - Persistencia en base de datos
+
+---
+
+## 🔑 CREDENCIALES
+
+| Tipo | Email | Password |
+|------|-------|----------|
+| **Usuario** | usuario@ccb.gov.co | user123 |
+| **Admin** | admin@ccb.gov.co | admin123 |
+
+---
+
+## 🛠️ Tecnologías
+
+### Frontend
+- **Next.js 14** + React + TypeScript
+- **TailwindCSS** + shadcn/ui
+- **Zustand** (estado global)
+- **Framer Motion** (animaciones)
+
+### Backend
+- **Node.js** + Express + TypeScript
+- **Prisma ORM**
+- **Neon PostgreSQL** (Cloud)
+- **JWT** Authentication
+- **bcryptjs** (hash de contraseñas)
+
+---
+
+## 📁 Estructura del Proyecto
+
+```
+Synapse/
+├── src/                          # Frontend (Next.js)
+│   ├── app/                     # Páginas
+│   │   ├── login/              # Login/Registro
+│   │   ├── dashboard/          # Dashboard usuario
+│   │   └── admin/              # Panel admin
+│   ├── components/              # Componentes React
+│   │   ├── ui/                 # shadcn/ui
+│   │   └── admin/              # Componentes admin
+│   ├── services/                # API Client
+│   │   ├── api.ts              # API general
+│   │   └── adminAPI.ts         # API admin
+│   ├── store/                   # Zustand
+│   │   └── useChatStore.ts     # Estado global
+│   └── styles/                  # CSS
+│
+├── backend/                     # Backend (Express)
+│   ├── src/
+│   │   ├── config/             # DB, JWT
+│   │   ├── controllers/        # REST Controllers
+│   │   ├── middleware/         # Auth
+│   │   ├── routes/             # API Routes
+│   │   ├── services/           # Business Logic
+│   │   └── utils/              # Helpers
+│   └── prisma/
+│       ├── schema.prisma       # DB Schema
+│       ├── seed.ts             # Datos iniciales
+│       └── migrations/         # Migraciones
+│
+└── public/                      # Assets
+    └── ccb-logo.png            # Logo CCB
+```
+
+---
+
+## 🤖 Agentes IA
+
+| Agente | Descripción | Tipo |
+|--------|-------------|------|
+| **GPT-5** 🧠 | Modelo general de propósito amplio | Simulado |
+| **Claude 4** 💬 | Razonamiento y redacción | Simulado |
+| **Grok Code** ⚙️ | Programación y debugging | Simulado |
+| **DataAgent** 📊 | Análisis de datos | Simulado |
+| **SQL Agent** 🗄️ | Consultas SQL con contexto vectorial | **Real (Cloud Run)** |
+
+---
+
+## 📡 API Endpoints
+
+### Autenticación
+```
+POST /users/register    # Registrar usuario
+POST /users/login       # Login (devuelve JWT)
+GET  /users/me          # Perfil del usuario
+```
+
+### Agentes
+```
+GET    /agents          # Listar agentes (activos para users, todos para admin)
+POST   /agents          # Crear agente (admin)
+PUT    /agents/:id      # Actualizar agente (admin)
+DELETE /agents/:id      # Eliminar agente (admin)
+```
+
+### Chats
+```
+GET    /chats              # Listar conversaciones del usuario
+POST   /chats              # Crear conversación
+GET    /chats/all          # Listar TODAS las conversaciones (admin)
+GET    /chats/:id          # Obtener conversación
+POST   /chats/:id/messages # Enviar mensaje
+DELETE /chats/:id          # Eliminar conversación
+```
+
+### Configuraciones (Admin)
+```
+GET    /settings           # Listar todas las configuraciones
+GET    /settings/:key      # Obtener una configuración
+PUT    /settings/:key      # Actualizar una configuración
+PUT    /settings/bulk/update # Actualizar múltiples configuraciones
+```
+
+### Estadísticas (Admin)
+```
+GET    /users/list         # Listar todos los usuarios
+GET    /users/stats        # Estadísticas del sistema
+```
+
+---
+
+## 🗄️ Base de Datos (Neon PostgreSQL)
+
+### Modelos:
+
+**User**
+- id, email, password (hash), role, createdAt
+
+**Agent**
+- id, name, description, icon, color, apiUrl, active
+
+**Chat**
+- id, userId, agentId, title, messages (JSONB), createdAt, updatedAt
+
+**Setting**
+- id, key, name, description, enabled, category, createdAt, updatedAt
+
+---
+
+## ✨ Funcionalidades
+
+### Para Usuarios:
+- ✅ Login/Registro
+- ✅ Ver agentes activos
+- ✅ Crear conversaciones
+- ✅ Enviar mensajes
+- ✅ Recibir respuestas de IA
+- ✅ Historial de conversaciones
+- ✅ Múltiples chats por agente
+- ✅ Eliminar conversaciones
+
+### Para Administradores:
+- ✅ Dashboard con estadísticas reales
+- ✅ Gestionar agentes (CRUD)
+- ✅ Activar/desactivar agentes
+- ✅ Ver todos los usuarios
+- ✅ Monitorear conversaciones
+- ✅ Búsqueda en todas las vistas
+- ✅ **Configuración del sistema persistente:**
+  - ✅ Analítica (métricas de uso)
+  - ✅ Logs detallados
+  - ✅ Notificaciones por email
+  - ✅ Backup automático
+  - ✅ Caché de respuestas
+  - ✅ Rate limiting
+  - ✅ Auditoría de acciones
+  - ✅ **Modo mantenimiento (FUNCIONAL):**
+    - Bloquea acceso de usuarios normales
+    - Admins pueden seguir accediendo
+    - Página de mantenimiento personalizada
+    - Redirección automática
+  - ✅ Los cambios se aplican en tiempo real
+  - ✅ Persistencia en base de datos
+
+### Integración con IA:
+- ✅ SQL Agent conectado a Cloud Run
+- ✅ Base vectorial para contexto
+- ✅ Respuestas en tiempo real
+- ✅ Persistencia en Neon
+
+---
+
+## 🎨 Diseño
+
+### Colores Institucionales CCB
+```css
+Rojo Principal: #C8102E
+Rojo Oscuro: #A10E24
+Negro CCB: #2B2B2B
+Gris Claro: #F4F4F4
+```
+
+### Características:
+- Diseño limpio y moderno
+- Modo claro (institucional)
+- Responsive
+- Animaciones suaves
+- Accesibilidad
+
+---
+
+## 🔧 Configuración
+
+### Backend (`.env`)
+```env
+DATABASE_URL="postgresql://neondb_owner:***@ep-dark-salad-***.neon.tech/neondb?sslmode=require"
+JWT_SECRET="ccb-multi-agent-secret-2024"
+PORT=5000
+NODE_ENV="development"
+FRONTEND_ORIGIN="http://localhost:3000"
+SQL_AGENT_URL="https://agentsql1-1043767352976.southamerica-east1.run.app"
+```
+
+### Frontend (`.env.local`)
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000
 ```
 
-**Backend - Crear `backend/.env`:**
-```env
-DATABASE_PROVIDER="sqlite"
-DATABASE_URL="file:./dev.db"
-JWT_SECRET="tu-clave-secreta-cambiar-en-produccion"
-PORT=5000
-NODE_ENV="development"
-FRONTEND_ORIGIN="http://localhost:3000"
-```
+---
 
-> 💡 **Tip:** Puedes copiar los archivos `.env.example` y renombrarlos.
-
-### 4. Inicializar base de datos
-
-```bash
-cd backend
-npx prisma generate
-npx prisma migrate dev --name init
-npm run seed
-```
-
-**Resultado esperado:**
-```
-✅ Admin creado: admin@ccb.gov.co
-✅ Usuario de prueba creado: usuario@ccb.gov.co
-✅ Agente creado: GPT-5
-✅ Agente creado: Claude 4
-✅ Agente creado: Grok Code
-✅ Agente creado: DataAgent
-```
-
-### 5. Iniciar servidores
-
-**Terminal 1 - Backend:**
-```bash
-cd backend
-npm run dev
-```
-→ API corriendo en `http://localhost:5000`
-
-**Terminal 2 - Frontend:**
-```bash
-npm run dev
-```
-→ App corriendo en `http://localhost:3000`
-
-## 🔐 Credenciales de Acceso
-
-### Administrador
-- **Email:** `admin@ccb.gov.co`
-- **Password:** `admin123`
-- **Acceso:** Panel completo de administración
-
-### Usuario de Prueba
-- **Email:** `usuario@ccb.gov.co`
-- **Password:** `user123`
-- **Acceso:** Dashboard de usuario
-
-> ⚠️ **Importante:** Cambiar estas credenciales en producción.
-
-## 🎯 Características
-
-### Para Usuarios
-- ✅ Chat con múltiples agentes IA especializados
-- ✅ Historial de conversaciones independiente por agente
-- ✅ Creación y eliminación de conversaciones
-- ✅ Interfaz moderna adaptada a la marca CCB
-- ✅ Sesiones seguras con expiración automática (8 horas)
-
-### Para Administradores
-- ✅ Dashboard con métricas y estadísticas
-- ✅ Gestión completa de agentes (crear, editar, activar/desactivar)
-- ✅ Gestión de usuarios y asignación de agentes
-- ✅ Monitoreo de conversaciones en tiempo real
-- ✅ Configuración global del sistema
-- ✅ Búsqueda avanzada en todas las vistas
-
-## 📚 Documentación
-
-- 📖 [Plan de Integración Backend](./PLAN_INTEGRACION_BACKEND.md) - Guía completa de integración
-- 🔐 [Gestión de Sesiones](./GESTION_SESIONES.md) - Sistema de autenticación y expiración
-- 🎨 [Configuración Admin](./ADMIN_CONFIGURACION_EXPLICACION.md) - Funcionalidades del panel admin
-- 💬 [Historial de Conversaciones](./HISTORIAL_CONVERSACIONES_EXPLICACION.md) - Sistema de chat
-
-## 🏗️ Estructura del Proyecto
-
-```
-IACCB/
-├── backend/                    # API REST
-│   ├── prisma/
-│   │   ├── schema.prisma      # Modelos de base de datos
-│   │   └── seed.ts            # Datos iniciales
-│   ├── src/
-│   │   ├── config/            # Configuración (DB, JWT)
-│   │   ├── controllers/       # Lógica de negocio
-│   │   ├── routes/            # Rutas de la API
-│   │   ├── services/          # Servicios
-│   │   ├── middleware/        # Autenticación
-│   │   └── utils/             # Utilidades
-│   └── package.json
-├── src/                        # Frontend Next.js
-│   ├── app/                   # Páginas (App Router)
-│   │   ├── login/            # Autenticación
-│   │   ├── dashboard/        # Vista usuario
-│   │   └── admin/            # Panel administrador
-│   ├── components/            # Componentes React
-│   │   ├── ui/               # Componentes base (shadcn)
-│   │   └── admin/            # Componentes admin
-│   ├── store/                 # Estado global (Zustand)
-│   ├── lib/                   # Cliente API
-│   └── utils/                 # Utilidades
-├── public/                     # Archivos estáticos
-│   └── ccb-logo.png          # Logo CCB
-├── docs/                       # Documentación adicional
-└── package.json
-```
-
-## 🔧 Scripts Disponibles
+## 📦 Scripts Útiles
 
 ### Frontend
 ```bash
-npm run dev          # Iniciar en desarrollo
-npm run build        # Compilar para producción
-npm run start        # Iniciar en producción
-npm run lint         # Verificar código
+npm run dev          # Desarrollo
+npm run build        # Build producción
+npm run start        # Iniciar producción
 ```
 
 ### Backend
 ```bash
-npm run dev          # Iniciar en desarrollo
+npm run dev          # Desarrollo
 npm run build        # Compilar TypeScript
-npm run start        # Iniciar en producción
+npm run start        # Iniciar producción
 npm run seed         # Poblar base de datos
-npx prisma studio    # Abrir Prisma Studio (GUI DB)
-npx prisma migrate   # Crear migración
+npx prisma studio    # Ver DB visualmente
+npx prisma generate  # Regenerar cliente
 ```
-
-## 🌐 Endpoints API
-
-### Autenticación
-- `POST /users/register` - Registrar usuario
-- `POST /users/login` - Iniciar sesión
-- `GET /users/me` - Obtener perfil (requiere auth)
-
-### Agentes
-- `GET /agents` - Listar agentes
-- `POST /agents` - Crear agente (admin)
-- `PUT /agents/:id` - Actualizar agente (admin)
-- `DELETE /agents/:id` - Eliminar agente (admin)
-
-### Chats
-- `GET /chats` - Listar conversaciones del usuario
-- `GET /chats/:id` - Obtener conversación específica
-- `POST /chats` - Crear conversación
-- `POST /chats/:id/messages` - Enviar mensaje
-- `DELETE /chats/:id` - Eliminar conversación
-
-## 🚀 Despliegue
-
-### Frontend (Vercel)
-```bash
-vercel --prod
-```
-
-### Backend (Railway/Render)
-1. Conectar repositorio
-2. Configurar variables de entorno
-3. Cambiar `DATABASE_PROVIDER` a `postgresql`
-4. Ejecutar `npx prisma migrate deploy`
-
-## 🤝 Contribuir
-
-Este es un proyecto privado de la Cámara de Comercio de Bogotá. Para contribuir:
-
-1. Crear una rama feature: `git checkout -b feature/nueva-funcionalidad`
-2. Commit cambios: `git commit -m "Agregar nueva funcionalidad"`
-3. Push a la rama: `git push origin feature/nueva-funcionalidad`
-4. Crear Pull Request
-
-## 📝 Roadmap
-
-### Fase 1 - Completada ✅
-- [x] Frontend con Next.js 14
-- [x] Backend con Express + Prisma
-- [x] Autenticación JWT
-- [x] Panel de administración
-- [x] Sistema de chat multi-agente
-
-### Fase 2 - En Progreso 🚧
-- [ ] Integración con APIs de IA reales (OpenAI, Anthropic)
-- [ ] WebSockets para chat en tiempo real
-- [ ] Upload de archivos
-- [ ] Exportar conversaciones (PDF/JSON)
-
-### Fase 3 - Planeado 📋
-- [ ] Análisis y métricas avanzadas
-- [ ] Notificaciones push
-- [ ] Búsqueda full-text en conversaciones
-- [ ] Integración con sistemas CCB
-
-## 🐛 Problemas Conocidos
-
-- ⚠️ Warning de `themeColor` en metadata (Next.js 14) - No afecta funcionalidad
-- ⚠️ Error EPERM en `.next/trace` (Windows) - No afecta desarrollo
-
-## 📄 Licencia
-
-Privado - © 2025 Cámara de Comercio de Bogotá
-
-## 👥 Equipo
-
-Desarrollado para la Cámara de Comercio de Bogotá
 
 ---
 
-**Última actualización:** Noviembre 2025  
-**Versión:** 1.0.0  
-**Estado:** En desarrollo activo 🚀
+## 🧪 Probar el Sistema
 
+### 1. Como Usuario
+```
+1. Login: usuario@ccb.gov.co / user123
+2. Selecciona "SQL Agent"
+3. Envía: "¿Cómo consulto usuarios en SQL?"
+4. Recibirás respuesta del agente real
+5. El chat se guarda en Neon
+```
+
+### 2. Como Admin
+```
+1. Login: admin@ccb.gov.co / admin123
+2. Dashboard: Ver estadísticas reales
+3. Agentes: Activar/desactivar (se refleja en usuarios)
+4. Usuarios: Ver lista de usuarios
+5. Chats: Monitorear todas las conversaciones
+```
+
+---
+
+## 🐛 Solución de Problemas
+
+### Puerto ocupado
+```bash
+npx kill-port 5000
+npx kill-port 3000
+```
+
+### Backend no conecta a Neon
+```bash
+cd backend
+cat .env  # Verificar DATABASE_URL
+npx prisma studio  # Ver si conecta
+```
+
+### Frontend no conecta con Backend
+```bash
+cat .env.local  # Verificar NEXT_PUBLIC_API_URL
+curl http://localhost:5000/health  # Verificar backend
+```
+
+---
+
+## 📊 Flujo de Datos
+
+```
+Usuario → Frontend → Backend → Neon PostgreSQL
+                        ↓
+                   SQL Agent (Cloud Run)
+                        ↓
+                   Base Vectorial
+                        ↓
+                   Respuesta IA
+```
+
+---
+
+## 🌐 Despliegue
+
+### Frontend → Vercel
+- Conectar repo GitHub
+- Configurar `NEXT_PUBLIC_API_URL`
+- Deploy automático
+
+### Backend → Railway/Render
+- Conectar repo GitHub
+- Configurar variables de entorno
+- Deploy automático
+
+### Base de Datos → Neon
+- Ya configurada
+- Plan gratis: 0.5GB
+- Auto-scaling
+
+---
+
+## ✅ Estado del Proyecto
+
+- ✅ Backend funcionando con Neon
+- ✅ Frontend conectado al backend
+- ✅ Autenticación JWT implementada
+- ✅ Roles de usuario funcionando
+- ✅ Agentes activos/inactivos sincronizados
+- ✅ SQL Agent integrado
+- ✅ Panel admin operativo
+- ✅ Datos reales (no mock)
+- ✅ Código limpio y organizado
+
+---
+
+## 📝 Notas Importantes
+
+1. **Agentes Activos/Inactivos:**
+   - Admin ve TODOS los agentes (activos e inactivos)
+   - Usuarios solo ven agentes ACTIVOS
+   - Al desactivar un agente, desaparece del sidebar del usuario
+
+2. **Persistencia:**
+   - Todos los chats se guardan en Neon
+   - Sesiones duran 8 horas
+   - Conversaciones persisten entre sesiones
+
+3. **SQL Agent:**
+   - Conectado a Cloud Run
+   - Usa base vectorial para contexto
+   - Respuestas reales de IA
+
+---
+
+**Versión:** 1.0.0  
+**Estado:** ✅ Producción Ready  
+**Desarrollado para:** Cámara de Comercio de Bogotá

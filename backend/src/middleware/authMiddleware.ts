@@ -32,5 +32,20 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction) {
   next();
 }
 
+// Middleware opcional: intenta autenticar pero no falla si no hay token
+export function optionalAuth(req: Request, res: Response, next: NextFunction) {
+  const header = req.headers.authorization;
+  const token = header?.startsWith('Bearer ') ? header.slice(7) : undefined;
+  if (token) {
+    try {
+      const payload = verifyJwt<AuthPayload>(token);
+      req.auth = payload;
+    } catch {
+      // Token inválido, pero no falla - continúa sin auth
+    }
+  }
+  next();
+}
+
 
 

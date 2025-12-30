@@ -1,116 +1,141 @@
 "use client";
-import chatsData from '@/data/chats.json';
-import usersData from '@/data/users.json';
-import agentsData from '@/data/agents.json';
+import { useMemo, useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Table, THead, TR, TH, TD } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { useState, useMemo } from 'react';
-import { Dialog } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
+import { adminAPI } from '@/services/adminAPI';
 
-type ChatWithDetails = typeof chatsData[number] & {
-  userName?: string;
-  agentName?: string;
+type Chat = {
+  id: number;
+  userId: number;
+  agentId: number;
+  title: string;
+  messages: any[];
+  createdAt: string;
+  updatedAt: string;
+  agent?: {
+    name: string;
+    icon: string;
+    color: string;
+  };
+  user?: {
+    email: string;
+    role: string;
+  };
 };
 
 export default function AdminChatsPage() {
-  const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<typeof chatsData[number] | null>(null);
+  const [chats, setChats] = useState<Chat[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
 
-  const chatsWithDetails: ChatWithDetails[] = useMemo(() => {
-    return chatsData.map(c => ({
-      ...c,
-      userName: usersData.find(u => u.id === c.userId)?.name,
-      agentName: agentsData.find(a => a.id === c.agentId)?.name,
-    }));
+  useEffect(() => {
+    loadChats();
   }, []);
 
+  const loadChats = async () => {
+    try {
+      setLoading(true);
+      const response = await adminAPI.getChats();
+      if (response.success) {
+        setChats(response.data);
+      }
+    } catch (error) {
+      console.error('Error loading chats:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const filteredChats = useMemo(() => {
-    if (!searchTerm.trim()) return chatsWithDetails;
+    if (!searchTerm.trim()) return chats;
     const term = searchTerm.toLowerCase();
-    return chatsWithDetails.filter(c => 
-      c.userName?.toLowerCase().includes(term) ||
-      c.agentName?.toLowerCase().includes(term) ||
-      c.lastMessage.toLowerCase().includes(term) ||
-      usersData.find(u => u.id === c.userId)?.email.toLowerCase().includes(term)
+    return chats.filter(c => 
+      c.title.toLowerCase().includes(term) ||
+      (c.agent?.name || '').toLowerCase().includes(term) ||
+      (c.user?.email || '').toLowerCase().includes(term)
     );
-  }, [chatsWithDetails, searchTerm]);
+  }, [chats, searchTerm]);
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('es-CO', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  };
+
+  if (loading) {
+    return (
+      <div className="flex h-full items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin h-8 w-8 border-4 border-brand border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p className="text-gray-600">Cargando conversaciones...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
+    <div className="space-y-4">
+      <Card>
+        <CardHeader>
           <div>
-            <div className="text-lg font-semibold text-ccbBlack">Chats</div>
-            <div className="text-sm text-gray-500">{filteredChats.length} de {chatsWithDetails.length} conversaciones</div>
+            <div className="text-lg font-semibold text-ccbBlack">Conversaciones</div>
+            <div className="text-sm text-gray-600">{filteredChats.length} conversaciones</div>
           </div>
-        </div>
-        <div className="mt-4 relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-          <Input 
-            type="text"
-            placeholder="Buscar por usuario, agente, email o mensaje..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10"
-          />
-        </div>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <THead>
-            <TR>
-              <TH>Usuario</TH>
-              <TH>Agente</TH>
-              <TH>Último mensaje</TH>
-              <TH>Fecha</TH>
-              <TH></TH>
-            </TR>
-          </THead>
-          <tbody>
-            {filteredChats.length === 0 ? (
+        </CardHeader>
+        <CardContent>
+          <div className="mb-4 relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Input
+              placeholder="Buscar por título, agente o usuario..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10"
+            />
+          </div>
+          <Table>
+            <THead>
               <TR>
-                <TD colSpan={5} className="text-center text-gray-500 py-8">
-                  No se encontraron chats que coincidan con "{searchTerm}"
-                </TD>
+                <TH>Título</TH>
+                <TH>Usuario</TH>
+                <TH>Agente</TH>
+                <TH>Mensajes</TH>
+                <TH>Última actualización</TH>
               </TR>
-            ) : (
-              filteredChats.map(c => {
-                const user = usersData.find(u => u.id === c.userId);
-                const agent = agentsData.find(a => a.id === c.agentId);
-                return (
-                  <TR key={c.id}>
-                    <TD className="font-medium">
-                      <div>{user?.name}</div>
-                      <div className="text-xs text-gray-500">{user?.email}</div>
-                    </TD>
-                    <TD className="text-gray-600">{agent?.name}</TD>
-                    <TD className="text-gray-600 max-w-xs truncate">{c.lastMessage}</TD>
-                    <TD className="text-gray-600">{new Date(c.createdAt).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })}</TD>
-                    <TD className="text-right"><Button size="sm" onClick={() => { setSelected(c); setOpen(true); }}>Ver</Button></TD>
-                  </TR>
-                );
-              })
-            )}
-          </tbody>
-        </Table>
-      </CardContent>
-
-      <Dialog open={open} onOpenChange={setOpen} title={`Historial del chat #${selected?.id ?? ''}`} footer={<Button onClick={() => setOpen(false)}>Cerrar</Button>}>
-        <div className="space-y-2 text-sm">
-          <div className="text-gray-700">Por ahora mostramos un resumen simulado del historial.</div>
-          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
-            <p><strong>Usuario:</strong> {usersData.find(u => u.id === selected?.userId)?.name}</p>
-            <p><strong>Agente:</strong> {agentsData.find(a => a.id === selected?.agentId)?.name}</p>
-            <p><strong>Último:</strong> {selected?.lastMessage}</p>
-          </div>
-        </div>
-      </Dialog>
-    </Card>
+            </THead>
+            <tbody>
+              {filteredChats.map(c => (
+                <TR key={c.id}>
+                  <TD className="font-medium">{c.title}</TD>
+                  <TD className="text-gray-600">{c.user?.email || `Usuario #${c.userId}`}</TD>
+                  <TD>
+                    <div className="flex items-center gap-2">
+                      <span>{c.agent?.icon || '🤖'}</span>
+                      <span>{c.agent?.name || `Agente #${c.agentId}`}</span>
+                    </div>
+                  </TD>
+                  <TD>
+                    <Badge variant="secondary">{c.messages?.length || 0}</Badge>
+                  </TD>
+                  <TD className="text-sm text-gray-600">{formatDate(c.updatedAt)}</TD>
+                </TR>
+              ))}
+            </tbody>
+          </Table>
+          {filteredChats.length === 0 && (
+            <div className="text-center py-8 text-gray-500">
+              {searchTerm ? 'No se encontraron conversaciones' : 'No hay conversaciones aún'}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
 }
-
-

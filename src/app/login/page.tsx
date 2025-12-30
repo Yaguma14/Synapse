@@ -20,12 +20,13 @@ export default function LoginPage() {
     }
   }, [auth.isAuthenticated, auth.role, router]);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
     let ok = false;
-    if (mode === 'login') ok = login(email, password);
-    else ok = register(email, password);
-    if (!ok) setError('Credenciales inválidas');
+    if (mode === 'login') ok = await login(email, password);
+    else ok = await register(email, password);
+    if (!ok) setError('Credenciales inválidas. Por favor, verifica tu email y contraseña.');
   };
 
   return (

@@ -1,10 +1,10 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { connectDB } from './config/db';
 import { userRouter } from './routes/userRoutes';
 import { agentRouter } from './routes/agentRoutes';
 import { chatRouter } from './routes/chatRoutes';
+import { settingRouter } from './routes/settingRoutes';
 
 const app = express();
 
@@ -18,14 +18,14 @@ app.get('/health', (_req, res) => {
 app.use('/users', userRouter);
 app.use('/agents', agentRouter);
 app.use('/chats', chatRouter);
+app.use('/settings', settingRouter);
 
 const PORT = Number(process.env.PORT || 5000);
 
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    // eslint-disable-next-line no-console
-    console.log(`API escuchando en http://localhost:${PORT}`);
-  });
+// Prisma se conecta automáticamente cuando se necesita (lazy connection)
+app.listen(PORT, () => {
+  console.log(`✅ API escuchando en http://localhost:${PORT}`);
+  console.log(`📊 Health check: http://localhost:${PORT}/health`);
 });
 
 

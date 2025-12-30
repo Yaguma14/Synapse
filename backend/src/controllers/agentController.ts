@@ -1,10 +1,13 @@
 import { Request, Response } from 'express';
 import { created, error, ok } from '../utils/response';
-import { createAgent, deleteAgent, listAgents, updateAgent } from '../services/agentService';
+import { createAgent, deleteAgent, listAgents, listAllAgents, updateAgent } from '../services/agentService';
 
-export async function getAgents(_req: Request, res: Response) {
+export async function getAgents(req: Request, res: Response) {
   try {
-    const agents = await listAgents();
+    // Si el usuario es admin, devolver todos los agentes
+    // Si es usuario normal, solo los activos
+    const isAdmin = req.auth?.role === 'admin';
+    const agents = isAdmin ? await listAllAgents() : await listAgents();
     return ok(res, agents);
   } catch {
     return error(res);

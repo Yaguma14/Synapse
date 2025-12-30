@@ -6,7 +6,7 @@ import { MessageBubble } from './MessageBubble';
 import { ChatInput } from './ChatInput';
 
 export function ChatWindow() {
-  const { activeConversationId, conversations, sendMessage } = useChatStore();
+  const { activeConversationId, conversations, sendMessage, isLoading } = useChatStore();
   const activeConv = conversations.find(c => c.id === activeConversationId);
   const messages = activeConv?.messages ?? [];
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -29,6 +29,12 @@ export function ChatWindow() {
             messages.map(m => (
               <MessageBubble key={m.id} message={m} />
             ))
+          )}
+          {isLoading && (
+            <div className="flex items-center gap-2 text-gray-500 text-sm">
+              <div className="animate-spin h-4 w-4 border-2 border-brand border-t-transparent rounded-full"></div>
+              <span>Enviando mensaje...</span>
+            </div>
           )}
           <div ref={bottomRef} />
         </div>

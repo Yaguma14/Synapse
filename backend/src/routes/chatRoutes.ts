@@ -1,12 +1,16 @@
 import { Router } from 'express';
-import { agentRespond, getUserChats, postChat } from '../controllers/chatController';
-import { requireAuth } from '../middleware/authMiddleware';
+import { requireAuth, requireAdmin } from '../middleware/authMiddleware';
+import { checkMaintenance } from '../middleware/maintenanceMiddleware';
+import { getUserChats, createChat, getChat, sendMessage, deleteChat, getAllChats } from '../controllers/chatController';
 
 export const chatRouter = Router();
 
-chatRouter.get('/:userId', requireAuth, getUserChats);
-chatRouter.post('/', requireAuth, postChat);
-chatRouter.post('/:agentId/respond', requireAuth, agentRespond);
+// Ruta de administrador (debe ir ANTES de /:id para no confundirse)
+chatRouter.get('/all', requireAuth, requireAdmin, getAllChats);
 
-
-
+// Rutas de usuario (con verificación de mantenimiento)
+chatRouter.get('/', requireAuth, checkMaintenance, getUserChats);
+chatRouter.post('/', requireAuth, checkMaintenance, createChat);
+chatRouter.get('/:id', requireAuth, checkMaintenance, getChat);
+chatRouter.post('/:id/messages', requireAuth, checkMaintenance, sendMessage);
+chatRouter.delete('/:id', requireAuth, checkMaintenance, deleteChat);

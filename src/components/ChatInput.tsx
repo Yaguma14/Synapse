@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
+import { useChatStore } from '@/store/useChatStore';
 
 type Props = {
   onSend: (text: string) => void;
@@ -9,10 +10,11 @@ type Props = {
 
 export function ChatInput({ onSend }: Props) {
   const [value, setValue] = useState('');
+  const { isLoading } = useChatStore();
 
   const handleSend = () => {
     const text = value.trim();
-    if (!text) return;
+    if (!text || isLoading) return;
     onSend(text);
     setValue('');
   };
@@ -31,8 +33,11 @@ export function ChatInput({ onSend }: Props) {
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder="Escribe un mensaje..."
+        disabled={isLoading}
       />
-      <Button onClick={handleSend}>Enviar</Button>
+      <Button onClick={handleSend} disabled={isLoading || !value.trim()}>
+        {isLoading ? 'Enviando...' : 'Enviar'}
+      </Button>
     </div>
   );
 }
